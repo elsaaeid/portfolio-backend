@@ -127,6 +127,8 @@ const projectSchema = mongoose.Schema(
     },
     tags: { type: [String] },
     tags_ar: { type: [String] },
+    usedTechnologies: { type: [String] },
+    usedTechnologies_ar: { type: [String] },
     image: {
       type: Object,
       default: {},

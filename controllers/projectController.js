@@ -13,13 +13,15 @@ const createProject = asyncHandler(async (req, res) => {
     category_ar, 
     description, 
     description_ar, 
+    usedTechnologies,
+    usedTechnologies_ar,
     tags,
     tags_ar,
     liveDemo, 
   } = req.body;
 
   // Validation
-  if (!name || !category || !description || !tags) {
+  if (!name || !category || !description || !tags || !usedTechnologies) {
     res.status(400);
     throw new Error("Please fill in all required fields");
   }
@@ -104,6 +106,8 @@ const createProject = asyncHandler(async (req, res) => {
     description_ar, // Include Arabic description
     tags: JSON.parse(tags),
     tags_ar: JSON.parse(tags_ar), // Include Arabic tags
+    usedTechnologies: JSON.parse(usedTechnologies),
+    usedTechnologies_ar: JSON.parse(usedTechnologies_ar), // Include Arabic used technologies
     images: imagesFileData.length > 0 ? imagesFileData : [],
     image: imagesFileData.length > 0 ? imagesFileData[0] : {}, // Keep backward compatibility
     video: videoFileData, // Include video file data if uploaded
@@ -197,6 +201,8 @@ const updateProject = asyncHandler(async (req, res) => {
     category_ar, // Arabic category
     description, 
     description_ar,
+    usedTechnologies,
+    usedTechnologies_ar,
     tags,
     tags_ar,
     liveDemo, 
@@ -314,6 +320,8 @@ const updateProject = asyncHandler(async (req, res) => {
       description_ar, // Include Arabic description
       tags: JSON.parse(tags),
       tags_ar: JSON.parse(tags_ar),
+      usedTechnologies: JSON.parse(usedTechnologies),
+      usedTechnologies_ar: JSON.parse(usedTechnologies_ar),
       images: imagesFileData.length > 0 ? imagesFileData : project.images || [],
       image: imagesFileData.length > 0 ? imagesFileData[0] : (project.image || {}), // Keep backward compatibility
       video: Object.keys(videoFileData).length === 0 ? project.video : videoFileData,
